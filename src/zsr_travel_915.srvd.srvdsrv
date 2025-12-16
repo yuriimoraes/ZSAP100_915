@@ -1,0 +1,6 @@
+@EndUserText.label: 'Definição de Projeção de Dados'
+define service Zsr_travel_915 {
+  expose Y915_C_TRAVEL_M;
+  expose Y915_C_BOOKING_M;
+  expose Y915_C_BOOKINGSUPP_M;
+}

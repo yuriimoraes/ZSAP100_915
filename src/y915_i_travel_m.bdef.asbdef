@@ -1,0 +1,94 @@
+managed ;
+strict ( 2 );
+
+define behavior for Y915_I_TRAVEL_M implementation in class zbp_915_i_travel_m unique//alias <alias_name>
+persistent table z915_travel
+lock master
+authorization master ( instance )
+early numbering
+etag master last_changed_at
+{
+  //create ( authorization : global );
+  field ( readonly ) travel_id;
+  create;
+  update;
+  delete;
+  //field ( readonly ) travel_id;
+  association _Booking { create; }
+
+  // factory action
+  factory action copia [1];
+
+  mapping for Z915_travel
+  {
+    travel_id = travel_id;
+    agency_id = agency_id;
+    customer_id = customer_id;
+    begin_date = begin_date;
+    end_date = end_date;
+    booking_fee = booking_fee;
+    total_price = total_price;
+    currency_code = currency_code;
+    description = description;
+    overall_status = overall_status;
+    created_by = created_by;
+    created_at = created_at;
+    last_changed_by = last_changed_by;
+    last_changed_at = last_changed_at;
+
+  }
+}
+
+define behavior for Y915_I_BOOKING_M implementation in class zbp_915_i_booking_m unique //alias <alias_name>
+persistent table z915_booking_m
+lock dependent by _Travel
+authorization dependent by _Travel
+//etag master <field_name>
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) travel_id, booking_id;
+  association _Travel;
+  association _BookingSupp { create; }
+  mapping for Z915_booking_m
+  {
+    travel_id = travel_id;
+    booking_id = booking_id;
+    booking_date = booking_date;
+    customer_id = customer_id;
+    carrier_id = carrier_id;
+    connection_id = connection_id;
+    flight_date = flight_date;
+    flight_price = flight_price;
+    currency_code = currency_code;
+    booking_status = booking_status;
+    last_changed_at = last_changed_at;
+
+  }
+}
+
+define behavior for Y915_I_Bookingsup_m implementation in class zbp_915_i_bookingsup_m unique //alias <alias_name>
+persistent table z915_booking_sup
+lock dependent by _Travel
+authorization dependent by _Travel
+early numbering
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) travel_id, booking_id, booking_supplement_id;
+  association _Travel;
+  association _Booking;
+  mapping for Z915_booking_sup
+  {
+    travel_id = travel_id;
+    booking_id = booking_id;
+    booking_supplement_id = booking_supplement_id;
+    supplement_id = supplement_id;
+    price = price;
+    currency_code = currency_code;
+    last_changed_at = last_changed_at;
+
+  }
+}
